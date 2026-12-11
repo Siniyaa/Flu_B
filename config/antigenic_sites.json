@@ -1,0 +1,31 @@
+{
+  "description": "Antigenic sites of the influenza B haemagglutinin HA1 domain in mature HA1 numbering, as used for antigenic-site distance from the vaccine component.",
+  "numbering": "mature HA1",
+  "reference": "B/Austria/1359417/2021",
+  "sites": {
+    "120-loop": [
+      116,
+      137
+    ],
+    "150-loop": [
+      141,
+      150
+    ],
+    "160-loop": [
+      165,
+      167
+    ],
+    "190-helix": [
+      194,
+      202
+    ],
+    "210-loop": [
+      203,
+      216
+    ]
+  },
+  "orf_to_mature": {
+    "rule": "mature = ORF - 15 up to mature residue 161; mature = ORF - 12 beyond",
+    "example": "mature 197 = ORF 209"
+  }
+}

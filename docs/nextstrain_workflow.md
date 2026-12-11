@@ -23,7 +23,6 @@ analysis and is not called by this workflow.
 | Auspice export | `augur export v2` | `auspice/flu_b_HA.json` or `auspice/flu_b_NA.json` |
 | Dataset validation | `augur validate export-v2` | Validation log |
 | iTOL preparation | `export_itol.py` | Divergence/time Newick and annotation files |
-| Optional HA distance analysis | `patristic_distance.py` | `patristic_distances.csv` |
 
 The precise commands are generated from `config/analysis.json` and recorded in
 `work/<segment>/commands.sh`. Each stage must complete successfully before the next

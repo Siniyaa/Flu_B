@@ -18,7 +18,7 @@ that require checking before a new build.
 | IQ-TREE | NA tree log records version 2.3.6 | Pinned; confirm the HA run separately |
 | NA tree model | Original NA command contains `-m GTR` | NA configuration uses `GTR` |
 | NA IQ-TREE seed | Original NA log records 666962 | Used only for NA tree inference, not asserted as a TreeTime seed |
-| HA reference tip | Study HA tree and manuscript identify `EPI_ISL_983345` | Configured for HA reference/patristic lookup |
+| HA reference tip | Study HA tree and manuscript identify `EPI_ISL_983345` | Configured as the HA reference tip |
 | NA annotation record | Supplied NA GenBank record is `B_Aus_1359_NA`, with a CDS named `NA` | Reference name must be verified against the actual input FASTA and metadata |
 
 The NA IQ-TREE command includes `--ninit 2 -n 2 --epsilon 0.05 -T AUTO --redo`,

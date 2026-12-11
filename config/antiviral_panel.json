@@ -1,0 +1,206 @@
+{
+  "description": "38-position genotypic antiviral marker panel applied to influenza B/Victoria. Positions are given as SEGMENT_<reference residue><position>; neuraminidase positions use B numbering, polymerase acidic and polymerase basic 1 positions use open-reading-frame numbering.",
+  "reference": "B/Austria/1359417/2021",
+  "masked_neuraminidase_codons": [
+    333,
+    336
+  ],
+  "positions": {
+    "NA": [
+      {
+        "position": 101,
+        "reference_residue": "H",
+        "label": "NA_H101"
+      },
+      {
+        "position": 105,
+        "reference_residue": "E",
+        "label": "NA_E105"
+      },
+      {
+        "position": 108,
+        "reference_residue": "G",
+        "label": "NA_G108"
+      },
+      {
+        "position": 116,
+        "reference_residue": "R",
+        "label": "NA_R116"
+      },
+      {
+        "position": 117,
+        "reference_residue": "E",
+        "label": "NA_E117"
+      },
+      {
+        "position": 134,
+        "reference_residue": "H",
+        "label": "NA_H134"
+      },
+      {
+        "position": 139,
+        "reference_residue": "P",
+        "label": "NA_P139"
+      },
+      {
+        "position": 140,
+        "reference_residue": "G",
+        "label": "NA_G140"
+      },
+      {
+        "position": 142,
+        "reference_residue": "Y",
+        "label": "NA_Y142"
+      },
+      {
+        "position": 145,
+        "reference_residue": "G",
+        "label": "NA_G145"
+      },
+      {
+        "position": 146,
+        "reference_residue": "T",
+        "label": "NA_T146"
+      },
+      {
+        "position": 150,
+        "reference_residue": "R",
+        "label": "NA_R150"
+      },
+      {
+        "position": 151,
+        "reference_residue": "N",
+        "label": "NA_N151"
+      },
+      {
+        "position": 197,
+        "reference_residue": "D",
+        "label": "NA_D197"
+      },
+      {
+        "position": 200,
+        "reference_residue": "A",
+        "label": "NA_A200"
+      },
+      {
+        "position": 221,
+        "reference_residue": "I",
+        "label": "NA_I221"
+      },
+      {
+        "position": 243,
+        "reference_residue": "G",
+        "label": "NA_G243"
+      },
+      {
+        "position": 244,
+        "reference_residue": "S",
+        "label": "NA_S244"
+      },
+      {
+        "position": 245,
+        "reference_residue": "A",
+        "label": "NA_A245"
+      },
+      {
+        "position": 247,
+        "reference_residue": "G",
+        "label": "NA_G247"
+      },
+      {
+        "position": 249,
+        "reference_residue": "S",
+        "label": "NA_S249"
+      },
+      {
+        "position": 262,
+        "reference_residue": "I",
+        "label": "NA_I262"
+      },
+      {
+        "position": 273,
+        "reference_residue": "H",
+        "label": "NA_H273"
+      },
+      {
+        "position": 292,
+        "reference_residue": "R",
+        "label": "NA_R292"
+      },
+      {
+        "position": 294,
+        "reference_residue": "N",
+        "label": "NA_N294"
+      },
+      {
+        "position": 360,
+        "reference_residue": "K",
+        "label": "NA_K360"
+      },
+      {
+        "position": 361,
+        "reference_residue": "I",
+        "label": "NA_I361"
+      },
+      {
+        "position": 374,
+        "reference_residue": "R",
+        "label": "NA_R374"
+      },
+      {
+        "position": 407,
+        "reference_residue": "G",
+        "label": "NA_G407"
+      },
+      {
+        "position": 431,
+        "reference_residue": "H",
+        "label": "NA_H431"
+      },
+      {
+        "position": 432,
+        "reference_residue": "D",
+        "label": "NA_D432"
+      },
+      {
+        "position": 436,
+        "reference_residue": "E",
+        "label": "NA_E436"
+      },
+      {
+        "position": 438,
+        "reference_residue": "W",
+        "label": "NA_W438"
+      },
+      {
+        "position": 439,
+        "reference_residue": "H",
+        "label": "NA_H439"
+      }
+    ],
+    "PA": [
+      {
+        "position": 23,
+        "reference_residue": "E",
+        "label": "PA_E23"
+      },
+      {
+        "position": 38,
+        "reference_residue": "I",
+        "label": "PA_I38"
+      },
+      {
+        "position": 329,
+        "reference_residue": "E",
+        "label": "PA_E329"
+      }
+    ],
+    "PB1": [
+      {
+        "position": 229,
+        "reference_residue": "K",
+        "label": "PB1_K229"
+      }
+    ]
+  }
+}

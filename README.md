@@ -1,55 +1,77 @@
-# Influenza B/Victoria Genomic and Structural Analysis
+# Influenza B/Victoria genomic surveillance: analysis code
 
-Code and documentation for influenza B/Victoria analyses using UAE and international comparison sequences. Sequence processing and phylogenetic inference use **Nextstrain/Augur**. Trees are explored in **Auspice** and subsequently visualised and annotated in **iTOL**.
+Code and documentation for the influenza B/Victoria analyses of UAE sentinel surveillance
+sequences against contemporaneous global comparators. Phylogenetic inference uses
+**Nextstrain/Augur**; trees are explored in **Auspice** and annotated in **iTOL**. The
+remaining components screen consensus sequences for vaccine-strain contamination, measure
+antigenic-site distance from the vaccine component, apply a genotypic antiviral marker
+panel, estimate the effective reproduction number from identical-sequence clusters, map
+variant frequency onto experimentally determined structures, and test haemagglutinin-
+neuraminidase substitution co-occurrence.
 
-The workflow starts with consensus sequences and metadata and produces phylogenies, mutation annotations, Auspice datasets and iTOL-ready tree files. Separate components calculate HA patristic distances and summarise aggregate HA-NA co-occurrence data.
+## Cohort
+
+Local sequencing produced 457 influenza B genomes, of which 102 were excluded at quality
+control, predominantly B/Brisbane/60/2008 vaccine-strain contamination and
+contaminant-to-isolate chimeras, leaving 355 retained genomes collected between January
+2022 and June 2023. UAE isolates deposited in GISAID extend the antigenic series to
+December 2025. All UAE records are removed from every global comparator before use.
 
 ## Analysis components
 
-| Component | Documentation |
-| --- | --- |
-| Nextstrain phylogenetic workflow | [Nextstrain workflow](docs/nextstrain_workflow.md) |
-| Input settings and execution records | [Configuration and provenance](docs/configuration_provenance.md) |
-| iTOL tree visualisation | [iTOL visualisation](docs/itol_visualisation.md) |
-| HA patristic distances | [Patristic distances](docs/patristic_distance.md) |
-| HA-NA substitution co-occurrence | [HA-NA analysis](docs/ha_na_analysis.md) |
-| Conservation scores and structural visualisation | [Conservation-score README](README_Conservation_Score.md) |
+| Component | Script | Documentation |
+| --- | --- | --- |
+| Nextstrain phylogenetic workflow | `scripts/run_nextstrain.py` | [Nextstrain workflow](docs/nextstrain_workflow.md) |
+| Input settings and execution records | `config/analysis.json` | [Configuration and provenance](docs/configuration_provenance.md) |
+| Contamination and chimera screening | `scripts/qc_contaminant_screen.py` | [Quality control](docs/qc_contamination.md) |
+| Antigenic-site distance from the vaccine component | `scripts/antigenic_distance.py` | [Antigenic distance](docs/antigenic_distance.md) |
+| Genotypic antiviral marker screening | `scripts/antiviral_panel_screen.py` | [Antiviral screening](docs/antiviral_screen.md) |
+| Effective reproduction number | `scripts/reproduction_number.py` | [Reproduction number](docs/reproduction_number.md) |
+| Structural mapping of variant frequency | `scripts/structural_bfactor_map.py` | [Structural mapping](docs/structural_mapping.md) |
+| HA-NA substitution co-occurrence | `scripts/summarize_ha_na_clade_separation.py` | [HA-NA analysis](docs/ha_na_analysis.md) |
+| iTOL tree visualisation | `scripts/export_itol.py` | [iTOL visualisation](docs/itol_visualisation.md) |
 
 ## Workflow
 
 ```text
 UAE and global consensus sequences + metadata
-    -> Input validation and quality filtering
-    -> MAFFT alignment                         (augur align)
-    -> IQ-TREE maximum-likelihood phylogeny    (augur tree)
-    -> TreeTime temporal refinement           (augur refine)
-    -> Ancestral sequences and translation    (augur ancestral / translate)
-    -> Ancestral geographic traits            (augur traits)
-    -> Auspice dataset                        (augur export v2)
+    -> contamination and chimera screening       (qc_contaminant_screen.py)
+    -> input validation and quality filtering
+    -> MAFFT alignment                           (augur align)
+    -> IQ-TREE maximum-likelihood phylogeny      (augur tree)
+    -> TreeTime temporal refinement              (augur refine)
+    -> ancestral sequences and translation       (augur ancestral / translate)
+    -> ancestral geographic traits               (augur traits)
+    -> Auspice dataset                           (augur export v2)
     -> iTOL tree upload, annotation and visualisation
+
+retained alignment
+    -> antigenic-site distance                   (antigenic_distance.py)
+    -> antiviral marker panel and performance    (antiviral_panel_screen.py)
+    -> reproduction number from clusters         (reproduction_number.py)
+    -> variant frequency on 4FQM / 4CPL          (structural_bfactor_map.py)
 ```
 
-HA and NA are processed separately. HA-NA matching uses terminal virus identifiers, not shared internal-node labels in independently inferred trees.
+HA and NA are processed separately. HA-NA matching uses terminal virus identifiers, not
+shared internal-node labels in independently inferred trees.
 
 ## Repository contents
 
 ```text
-config/                    Input paths, segment parameters and Auspice settings
-scripts/                   Workflow drivers, export and analysis scripts
+config/                    Input paths, segment parameters, Auspice settings,
+                           antiviral panel and antigenic-site definitions
+scripts/                   Workflow drivers, screening and analysis scripts
 data/                      Aggregate clade, burden and association tables
 results/                   Supplied aggregate statistical summaries
 docs/                      Analysis instructions and interpretation
 tests/                     Automated software checks
-examples/                  Small artificial fixtures for software tests
 .github/workflows/         Python continuous-integration checks
 environment.yml            Phylogenetic workflow environment
 requirements.txt           Python helper dependencies
-README_Conservation_Score.md
-pymol_code.py
-patristic_distance.py
 ```
 
-Rendered figures are generated locally with the supplied figure script rather than included in this source update.
+Rendered figures are generated locally from the scripts and the aggregate tables rather
+than stored here.
 
 ## Installation
 
@@ -58,17 +80,21 @@ conda env create -f environment.yml
 conda activate flu-b-phylogeny
 ```
 
-The environment specifies Augur, MAFFT and IQ-TREE versions documented in the available analysis records. It is not an original environment lockfile. After installation, record the resolved environment:
+The environment specifies Augur, MAFFT and IQ-TREE versions documented in the available
+analysis records. It is not an original environment lockfile. After installation, record
+the resolved environment:
 
 ```bash
 conda env export --no-builds > environment.resolved.yml
 ```
 
-For Python-only helper tests and aggregate summaries, use `pip install -r requirements.txt`. This does not install the external phylogenetic tools. Auspice viewing requires a configured Nextstrain CLI/runtime or a separate Auspice installation. iTOL is used through its web interface.
+For the Python helpers and software checks, `pip install -r requirements.txt` is
+sufficient; it does not install the external phylogenetic tools. Auspice viewing requires a
+Nextstrain CLI/runtime; iTOL is used through its web interface.
 
 ## Study inputs and configuration
 
-Supply the actual study inputs locally:
+Supply the study inputs locally:
 
 ```text
 raw_data/
@@ -82,77 +108,36 @@ raw_data/
     reference.gb
 ```
 
-FASTA headers must match metadata `strain` identifiers. The reference must be present in the FASTA and metadata, and its sequence must match the reference GenBank record. Metadata require `strain` and `date`; the default trait analysis also requires `country` and `region`. Existing `clade` annotations are optional.
+FASTA headers must match metadata `strain` identifiers. The reference must be present in
+the FASTA and metadata and must match the reference GenBank record. Metadata require
+`strain` and `date`; the default trait analysis also requires `country` and `region`.
 
-Review `config/analysis.json` before running. Confirm input paths, references, QC thresholds, the substitution model and clock settings against the analysis records. Set `parameters_confirmed` to `true` only after those settings have been checked. Unavailable historical settings are not silently treated as known. See [configuration and provenance](docs/configuration_provenance.md).
+Review `config/analysis.json` before running and set `parameters_confirmed` to `true` only
+after the paths, references, quality-control thresholds, substitution model and clock
+settings have been checked against the analysis records. See
+[configuration and provenance](docs/configuration_provenance.md).
 
-## Run the Nextstrain workflow
-
-Print a command plan without running tools or reading study inputs:
+## Running the components
 
 ```bash
+# phylogenetic builds
 python scripts/run_nextstrain.py --segment HA --dry-run
-python scripts/run_nextstrain.py --segment NA --dry-run
-```
-
-Run both segment builds after configuration:
-
-```bash
 bash scripts/run_phylogenetic_pipeline.sh config/analysis.json 4
-```
 
-Run one segment:
+# screening and measurement
+python scripts/qc_contaminant_screen.py work/HA/aligned.fasta \
+  --contaminant B/Brisbane/60/2008 --reference B/Austria/1359417/2021 \
+  --out results/qc_contaminant_screen.csv
+python scripts/antigenic_distance.py work/HA/ha1_protein_aligned.fasta \
+  --reference B/Austria/1359417/2021 --out results/antigenic_distance.csv
+python scripts/antiviral_panel_screen.py --protein NA=work/NA/na_protein_aligned.fasta \
+  --reference B/Austria/1359417/2021 --out results/panel_calls.csv \
+  --summary-out results/panel_carriage.csv
+python scripts/reproduction_number.py work/HA/identical_clusters.csv --rho 0.01
 
-```bash
-python scripts/run_nextstrain.py --config config/analysis.json --segment HA --threads 4
-```
-
-The final argument to the launcher is the number of threads. Outputs go to `work/HA/` and `work/NA/`. Each build records input checksums, tool versions, commands, logs and a run manifest. Existing outputs are not overwritten; `--force` archives a segment output directory before rebuilding.
-
-## View in Auspice and iTOL
-
-With a configured Nextstrain runtime:
-
-```bash
-nextstrain view work/HA/auspice
-nextstrain view work/NA/auspice
-```
-
-Upload `work/HA/itol/HA_divergence.nwk` or the corresponding NA file to iTOL, then add the generated country/clade annotation files. Temporal Newick files are written separately only when source dates pass validation.
-
-Export an existing study Auspice tree without rerunning inference:
-
-```bash
-python scripts/export_itol.py \
-  --auspice raw_data/ha_auspice.json \
-  --metadata raw_data/HA/metadata.tsv \
-  --outdir work/HA/itol \
-  --prefix HA \
-  --columns country clade
-```
-
-The exporter creates local files. Uploading to iTOL, arranging annotations and exporting the final figure are separate visualisation steps.
-
-## HA patristic distances
-
-The study analysis used actual influenza B/Victoria sequence data. Supply the study HA tree and its exact reference identifier:
-
-```bash
-mkdir -p results/patristic
-python scripts/patristic_distance.py raw_data/ha_auspice.json \
-  --reference EPI_ISL_983345 \
-  --out results/patristic/all_tips.csv
-```
-
-The script calculates tree-path distances on an existing phylogeny; it does not infer a tree. Its categories are descriptive genetic-distance bins, not vaccine-effectiveness estimates. The artificial example in `examples/` is exclusively a software-test fixture and was not used to generate study results.
-
-## HA-NA aggregate analyses
-
-```bash
+# aggregate HA-NA analyses from the supplied tables
 bash scripts/run_all.sh
 ```
-
-This generates Figure 6 and aggregate burden summaries from `data/`. It does not reconstruct mutation profiles, calculate global burden correlations or perform the optional Firth regression. Terminal-pair checks and Firth regression require separate individual-record inputs. See [HA-NA analysis](docs/ha_na_analysis.md).
 
 ## Software checks
 
@@ -162,13 +147,19 @@ python -m unittest discover -s tests -v
 bash -n scripts/run_phylogenetic_pipeline.sh scripts/run_all.sh
 ```
 
-The tests check helpers and command construction; they do not run the external inference chain or establish reproduction of all study results. See [software checks](docs/software_checks.md).
+The checks exercise helper functions and command construction on small artificial
+fixtures. They do not run the external inference chain and do not reproduce study results.
+See [software checks](docs/software_checks.md).
 
 ## Data and reproducibility
 
-The automated workflow begins with consensus FASTA files. Laboratory sequencing, read-level QC, assembly, lineage validation and study-specific background selection are upstream steps. A full study rebuild requires the original inputs and confirmed configuration.
+The automated workflow begins with consensus FASTA files. Laboratory sequencing,
+read-level quality control, assembly, lineage validation and background selection are
+upstream steps. A full rebuild requires the original inputs and a confirmed configuration.
 
-Raw study sequences, clinical metadata, manuscripts and private correspondence are not included. Review identifiers, metadata and applicable data-use permissions before publishing generated trees or uploading them to an external service. Conservation-score analysis remains documented separately in [its existing README](README_Conservation_Score.md).
+Raw study sequences, clinical metadata and manuscripts are not included in this
+repository. Review identifiers, metadata and applicable data-use permissions before
+publishing generated trees or uploading them to an external service.
 
 ## Software documentation
 

@@ -8,46 +8,25 @@ python -m unittest discover -s tests -v
 bash -n scripts/run_phylogenetic_pipeline.sh scripts/run_all.sh
 ```
 
-The 50 Python helper tests passed in the local validation environment. The GitHub
-workflow reruns them under Python 3.11. They cover:
+The GitHub workflow reruns the Python checks under Python 3.11. They cover:
 
-- Patristic calculation, reference self-distance, terminal-only output, country
-  filters and category boundaries.
-- FASTA/metadata matching, duplicate identifiers, reference sequence/CDS checks,
-  ambiguity filtering and exclusion of clinical columns from browser exports.
-- Newick path lengths, terminal annotation rows, deterministic colour strips,
-  authoritative observed metadata and invalid branch-scale handling.
-- Command construction, reference selection, parameter-confirmation guards,
-  IQ-TREE versus TreeTime seeds, geographic trait options and separate HA/NA builds.
+- FASTA and metadata matching, duplicate identifiers, reference sequence and CDS checks,
+  ambiguity filtering, and exclusion of clinical columns from browser exports.
+- Newick path lengths, terminal annotation rows, deterministic colour strips and invalid
+  branch-scale handling in the iTOL exporter.
+- Command construction, reference selection, parameter-confirmation guards, IQ-TREE versus
+  TreeTime seeds, geographic trait options and separate HA and NA builds.
+- Translation and distance helpers, including the handling of gaps and ambiguity codes.
+- Antigenic-site scoring: the shipped site definition totals 58 residues, and residues that
+  are unresolved in a sequence are excluded from both the numerator and the denominator.
+- Antiviral panel screening: the shipped panel holds 38 positions (34 neuraminidase, three
+  polymerase acidic, one polymerase basic 1); reference verification rejects a panel whose
+  declared residue is not the one the reference carries; Wilson intervals bound a zero.
+- Contamination screening: contaminant, chimeric and retained records are classified
+  correctly on artificial sequences.
+- Reproduction number: the chain-size distribution integrates to one in the subcritical
+  range, the observed-size distribution is normalised, and a cluster-size distribution with
+  more large clusters yields a larger estimate than a singleton-dominated one.
 
-The artificial trees and sequences are software fixtures, not inputs used to
-produce the study's patristic-distance or HA-NA results. The original patristic
-script is retained without analytical changes. The tests do not execute the
-external Augur, MAFFT or IQ-TREE inference chain.
-
-## Checks using existing study outputs
-
-The iTOL divergence exporter was checked against the supplied HA and NA Auspice
-files during package preparation. It retained the terminal identifiers and checked
-reference-to-tip distances against the source tree. Study sequence records,
-metadata and generated trees are not included in this repository update.
-
-Some supplied point node dates decreased along parent-child edges. For those
-inputs, the exporter omits temporal Newick output rather than changing dates or
-writing negative-duration branches. Divergence export is independent of temporal
-export. These checks concern conversion of point node dates to branch durations,
-not a reanalysis of clock-model fit. Review the temporal inference and source export
-before interpreting calendar-time branch lengths in iTOL.
-
-## Execution scope
-
-The complete external inference chain has not been run as part of this source
-upload. The environment specification is not an original lockfile, and its
-resolution must be checked on the execution platform. Helper tests do not establish
-reproduction of fitted study trees, adjusted models, statistics or figures.
-
-For a full execution, supply the actual inputs, complete the configuration,
-create the environment and run the phylogenetic driver. Retain the resolved
-environment, `commands.sh`, stage logs and `run_manifest.json`. iTOL upload and
-figure styling remain separately recorded visualisation steps. The optional Firth
-script and aggregate HA-NA analyses are separate from the phylogenetic workflow.
+The checks test code paths, not study results. They require no study data: every fixture is
+an artificial sequence or table written by the test itself.

@@ -5,7 +5,7 @@
 The scripts in this component reproduce the aggregate clade and HA-burden
 summaries and Figure 6 from the supplied count tables. A separate script checks
 HA-NA matching at terminal-tip and all-node levels, and an optional R script
-fits a Firth-penalised model using individual-level data.
+requires individual-level data rather than the aggregate tables supplied here.
 
 The aggregate scripts do not reconstruct mutation states from sequence data,
 recalculate the supplied top-pairwise-association table, or estimate global
@@ -75,38 +75,6 @@ and count summaries, not mutation burdens or correlation estimates.
 
 NA inputs can alternatively be supplied in a ZIP using `--na-zip`,
 `--na-aa-muts-inner`, and `--na-auspice-inner`.
-
-## Optional Firth-regression analysis
-
-The R script requires a local CSV with the following columns:
-
-```text
-focal_NA_any,HA_epitope_burden,clade
-```
-
-`focal_NA_any` is a binary outcome. The script derives high-burden status using
-the greater-than-five threshold and fits:
-
-```text
-focal_NA_any ~ high_HA_epitope_burden + clade
-```
-
-Install `logistf` in R, then run:
-
-```r
-install.packages("logistf")
-```
-
-```bash
-mkdir -p results/firth
-Rscript scripts/firth_logistic_sensitivity.R \
-  raw_data/matched_ha_na.csv results/firth/model_summary.txt
-```
-
-This step is separate from `run_all.sh` and requires individual-level inputs.
-A supplied analysis script is not a record that the model was run on the study
-data; retain the actual inputs, output, software versions, and execution logs
-when reporting an analysis.
 
 ## Interpretation
 
